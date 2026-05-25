@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok流行語クイズ</title>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8398161859137802"
+     crossorigin="anonymous"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Segoe UI",system-ui,sans-serif;
+  background:linear-gradient(135deg,#050505,#111827,#ec4899);
+  color:#fff;
+}
+header{
+  text-align:center;
+  padding:28px 16px;
+}
+header h1{
+  margin:0;
+  font-size:32px;
+}
+header p{
+  color:#f9a8d4;
+}
+.container{
+  max-width:780px;
+  margin:0 auto;
+  padding:16px;
+}
+.card{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:24px;
+  padding:24px;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+  backdrop-filter:blur(12px);
+}
+.status{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:18px;
+  color:#fbcfe8;
+  font-weight:bold;
+}
+.question{
+  font-size:24px;
+  font-weight:800;
+  line-height:1.5;
+  margin-bottom:20px;
+}
+.choices{
+  display:grid;
+  gap:12px;
+}
+button{
+  border:none;
+  cursor:pointer;
+  border-radius:16px;
+  padding:16px;
+  font-size:16px;
+  font-weight:800;
+  color:#111827;
+  background:#fff;
+  transition:.2s;
+}
+button:hover{
+  transform:translateY(-2px);
+  background:#fce7f3;
+}
+.correct{
+  background:#22c55e!important;
+  color:#fff!important;
+}
+.wrong{
+  background:#ef4444!important;
+  color:#fff!important;
+}
+.result{
+  margin-top:18px;
+  padding:16px;
+  border-radius:16px;
+  background:rgba(0,0,0,.3);
+  display:none;
+  line-height:1.7;
+}
+.next{
+  margin-top:18px;
+  width:100%;
+  background:linear-gradient(90deg,#ec4899,#8b5cf6);
+  color:#fff;
+}
+.ad{
+  margin:24px 0;
+  background:rgba(255,255,255,.08);
+  border-radius:16px;
+  padding:10px;
+}
+.final{
+  text-align:center;
+  display:none;
+}
+.final h2{
+  font-size:30px;
+}
+</style>
+</head>
+
+<body>
+<header>
+  <h1>🎵 TikTok流行語クイズ</h1>
+  <p>意味・使い方・元ネタ、どれだけ分かる？</p>
+</header>
+
+<div class="container">
+
+  <div class="ad">
+    <!-- UIゲーム -->
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-8398161859137802"
+         data-ad-slot="6325875393"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+         (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </div>
+
+  <div class="card" id="quizBox">
+    <div class="status">
+      <div id="count">1 / 20</div>
+      <div id="score">スコア：0</div>
+    </div>
+
+    <div class="question" id="question"></div>
+    <div class="choices" id="choices"></div>
+
+    <div class="result" id="result"></div>
+    <button class="next" id="nextBtn" onclick="nextQuestion()" style="display:none;">次の問題へ</button>
+  </div>
+
+  <div class="card final" id="finalBox">
+    <h2>結果発表！</h2>
+    <p id="finalScore"></p>
+    <p id="finalComment"></p>
+    <button onclick="restart()">もう一度遊ぶ</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    q:"「それガーチャー？」の意味として近いものは？",
+    choices:["本当に？マジで？","ガチャを回した？","歌ってる？","料理してる？"],
+    answer:0,
+    exp:"「ガチ？」を崩したようなノリで、驚きや確認の意味で使われます。"
+  },
+  {
+    q:"「しごでき」は何の略？",
+    choices:["仕事ができる","私語ができる","試行できる","至高できる"],
+    answer:0,
+    exp:"『仕事ができる人』を短くした言葉です。"
+  },
+  {
+    q:"「限界オタク」とはどんな状態？",
+    choices:["推しへの感情が爆発している人","勉強の限界を迎えた人","スマホの容量がない人","運動しすぎた人"],
+    answer:0,
+    exp:"推しへの愛や感情が強すぎて語彙を失っている状態を指します。"
+  },
+  {
+    q:"「〇〇界隈」とは？",
+    choices:["同じ趣味やジャンルの集まり","海外旅行のこと","学校の教室","ゲームのステージ"],
+    answer:0,
+    exp:"特定ジャンルやコミュニティをゆるく表す言葉です。"
+  },
+  {
+    q:"「ビジュ良すぎ」の意味は？",
+    choices:["見た目が良すぎる","勉強ができすぎる","動画が長すぎる","音が大きすぎる"],
+    answer:0,
+    exp:"ビジュアルが良い、見た目が最高という意味です。"
+  },
+  {
+    q:"「沼る」とは？",
+    choices:["夢中になる","水たまりに入る","眠くなる","怒る"],
+    answer:0,
+    exp:"趣味・人・作品などに深くハマることです。"
+  },
+  {
+    q:"「チルい」の意味に近いものは？",
+    choices:["落ち着いている","危険すぎる","速すぎる","高すぎる"],
+    answer:0,
+    exp:"リラックスできる、ゆったりした雰囲気を表します。"
+  },
+  {
+    q:"「エモい」はどんな時に使う？",
+    choices:["感情が動かされた時","値段が安い時","辛い料理を食べた時","道に迷った時"],
+    answer:0,
+    exp:"懐かしい・感動・切ないなど、感情に刺さる時に使います。"
+  },
+  {
+    q:"「尊い」の使い方として正しいのは？",
+    choices:["推しが最高すぎる時","お腹が空いた時","電車が遅れた時","服が濡れた時"],
+    answer:0,
+    exp:"推しや好きなものが素晴らしすぎる時によく使われます。"
+  },
+  {
+    q:"「草」の意味は？",
+    choices:["笑った","怒った","眠い","悲しい"],
+    answer:0,
+    exp:"ネット上で『笑』を意味します。"
+  },
+  {
+    q:"「大優勝」とは？",
+    choices:["とても良い・最高","本当に大会で勝っただけ","大きな負け","買い物に失敗"],
+    answer:0,
+    exp:"服装・髪型・メイク・結果などが最高だった時に使われます。"
+  },
+  {
+    q:"「ワンチャン」の意味は？",
+    choices:["もしかしたら可能性がある","犬の鳴き声","一回だけ食べる","完全に無理"],
+    answer:0,
+    exp:"『one chance』から、可能性が少しあるという意味です。"
+  },
+  {
+    q:"「詰んだ」とは？",
+    choices:["もうどうしようもない状態","荷物を積んだ状態だけ","勝ち確定","とても楽しい"],
+    answer:0,
+    exp:"状況が厳しく、打つ手がない時に使われます。"
+  },
+  {
+    q:"「リアコ」とは？",
+    choices:["推しにリアルに恋している状態","リアルなコーヒー","旅行コース","リアクションコメント"],
+    answer:0,
+    exp:"『リアルに恋している』の略です。"
+  },
+  {
+    q:"「盛れる」とは？",
+    choices:["実物より良く見える","料理を盛り付けるだけ","話が盛り上がらない","音量を下げる"],
+    answer:0,
+    exp:"写真や動画でかわいく・かっこよく見えることです。"
+  },
+  {
+    q:"「地雷系」とは主に何を指す？",
+    choices:["特定のファッション・雰囲気","爆弾処理の仕事","危険な道路","スポーツ用語"],
+    answer:0,
+    exp:"黒・ピンク・フリルなどを使った独特のファッション文脈で使われます。"
+  },
+  {
+    q:"「量産型」とは？",
+    choices:["似た雰囲気のかわいいファッション系統","工場だけの言葉","食べ物のサイズ","動画編集ソフト"],
+    answer:0,
+    exp:"特定のかわいい系ファッションや雰囲気を指すことがあります。"
+  },
+  {
+    q:"「案件」のTikTok的な意味は？",
+    choices:["企業から依頼されたPR投稿","事件の捜査だけ","学校の宿題","友達との約束"],
+    answer:0,
+    exp:"インフルエンサーなどが企業依頼で商品紹介する投稿を指します。"
+  },
+  {
+    q:"「フッ軽」とは？",
+    choices:["行動が早く誘いにすぐ乗る人","服が軽い人","風邪が軽い人","財布が軽い人"],
+    answer:0,
+    exp:"『フットワークが軽い』の略です。"
+  },
+  {
+    q:"「バズる」とは？",
+    choices:["多くの人に拡散される","虫が飛ぶ","電源が切れる","眠くなる"],
+    answer:0,
+    exp:"投稿が急に広まり、多くの人に見られることです。"
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion(){
+  answered = false;
+  document.getElementById("result").style.display = "none";
+  document.getElementById("nextBtn").style.display = "none";
+
+  const q = questions[current];
+  document.getElementById("count").textContent = `${current + 1} / ${questions.length}`;
+  document.getElementById("score").textContent = `スコア：${score}`;
+  document.getElementById("question").textContent = q.q;
+
+  const choicesBox = document.getElementById("choices");
+  choicesBox.innerHTML = "";
+
+  q.choices.forEach((choice, index)=>{
+    const btn = document.createElement("button");
+    btn.textContent = choice;
+    btn.onclick = ()=>checkAnswer(btn,index);
+    choicesBox.appendChild(btn);
+  });
+}
+
+function checkAnswer(btn,index){
+  if(answered) return;
+  answered = true;
+
+  const q = questions[current];
+  const buttons = document.querySelectorAll(".choices button");
+
+  buttons.forEach((b,i)=>{
+    if(i === q.answer) b.classList.add("correct");
+    if(i === index && i !== q.answer) b.classList.add("wrong");
+    b.disabled = true;
+  });
+
+  const result = document.getElementById("result");
+  result.style.display = "block";
+
+  if(index === q.answer){
+    score++;
+    result.innerHTML = `✅ 正解！<br>${q.exp}`;
+  }else{
+    result.innerHTML = `❌ 不正解！<br>正解は「${q.choices[q.answer]}」<br>${q.exp}`;
+  }
+
+  document.getElementById("score").textContent = `スコア：${score}`;
+  document.getElementById("nextBtn").style.display = "block";
+}
+
+function nextQuestion(){
+  current++;
+  if(current >= questions.length){
+    showFinal();
+  }else{
+    loadQuestion();
+  }
+}
+
+function showFinal(){
+  document.getElementById("quizBox").style.display = "none";
+  document.getElementById("finalBox").style.display = "block";
+
+  document.getElementById("finalScore").textContent =
+    `${questions.length}問中 ${score}問正解！`;
+
+  let comment = "";
+  if(score >= 18) comment = "TikTok流行語マスター級！かなり今っぽいです。";
+  else if(score >= 14) comment = "かなり詳しいです。日常でも普通に使いこなせそう。";
+  else if(score >= 9) comment = "平均レベル。よく見る言葉は押さえています。";
+  else comment = "まだ伸びしろあり。TikTokを見ればすぐ強くなれます。";
+
+  document.getElementById("finalComment").textContent = comment;
+}
+
+function restart(){
+  current = 0;
+  score = 0;
+  document.getElementById("quizBox").style.display = "block";
+  document.getElementById("finalBox").style.display = "none";
+  loadQuestion();
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
